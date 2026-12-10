@@ -7,7 +7,7 @@ use App;
 use Seblhaire\DateRangePickerHelper\Services\DateRangePickerHelperService;
 use Seblhaire\DateRangePickerHelper\Contracts\DateRangePickerHelperServiceContract;
 
-class DateRangePickerHelperServiceProvider extends ServiceProvider {
+final class DateRangePickerHelperServiceProvider extends ServiceProvider {
 
     protected $defer = true;
 

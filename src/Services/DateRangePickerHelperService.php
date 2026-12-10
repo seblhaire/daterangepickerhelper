@@ -5,7 +5,7 @@ namespace Seblhaire\DateRangePickerHelper\Services;
 use Seblhaire\DateRangePickerHelper\Classes\DateRangePickerProvider;
 use Seblhaire\DateRangePickerHelper\Contracts\DateRangePickerHelperServiceContract;
 
-class DateRangePickerHelperService implements DateRangePickerHelperServiceContract {
+final class DateRangePickerHelperService implements DateRangePickerHelperServiceContract {
 
     public static $instances = [];
 

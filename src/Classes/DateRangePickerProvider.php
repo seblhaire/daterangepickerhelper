@@ -6,8 +6,7 @@ use Carbon\Carbon;
 use App;
 use function Stringy\create as stringy;
 
-class DateRangePickerProvider {
-
+final class DateRangePickerProvider {
     private $calendarElement = null;
     private $start = null;
     private $end = null;
