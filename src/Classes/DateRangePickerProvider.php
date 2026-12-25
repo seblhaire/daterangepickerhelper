@@ -396,7 +396,7 @@ final class DateRangePickerProvider {
         return "[" . $str . "]";
     }
 
-    private function checkOptions(array $aOptions): boolean {
+    private function checkOptions(array $aOptions): bool {
         if (is_array($aOptions)) {
             $aCheckOptions = array(
                 'usehiddeninputs' => 'is_bool',
