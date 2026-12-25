@@ -7,23 +7,30 @@ use App;
 use function Stringy\create as stringy;
 
 final class DateRangePickerProvider {
-    private $calendarElement = null;
-    private $start = null;
-    private $end = null;
-    private $min = null;
-    private $max = null;
-    private $inputDateId = null;
-    private $inputDateEndId = null;
-    private $options = array();
-    private $weeknumbers = null;
-    private $carboninput = null;
-    private $luxoninput = null;
-    private $formatdisplay = null;
-    private $carbonformat = null;
-    private $inputDateName = null;
-    private $inputDateEndName = null;
+    private ?string $calendarElement = null;
+    private ?Carbon $start = null;
+    private ?Carbon $end = null;
+    private ?Carbon$min = null;
+    private ?Carbon$max = null;
+    private ?string $inputDateId = null;
+    private ?string $inputDateEndId = null;
+    private array $options = array();
+    private ?string $weeknumbers = null;
+    private ?string $carboninput = null;
+    private ?string $luxoninput = null;
+    private ?string $formatdisplay = null;
+    private ?string $carbonformat = null;
+    private ?string $inputDateName = null;
+    private ?string $inputDateEndName = null;
 
-    public function __construct($calendarElement, $start, $end, $min, $max, $options = []) {
+    public function __construct(
+            string $calendarElement, 
+            Carbon $start, 
+            Carbon $end, 
+            ?Carbon $min, 
+            ?Carbon $max, 
+            array $options = []
+    ) {
         $this->calendarElement = $calendarElement;
         if (!is_a($start, Carbon::class)) {
             throw new \Exception('wrong date object');
@@ -138,6 +145,7 @@ final class DateRangePickerProvider {
         }
     }
 
+    // inits calendar icon
     private function buildCalIcon(): string{
         if (stringy($this->options['icon'])->startswith('<')){
             return $this->options['icon'];
@@ -145,7 +153,8 @@ final class DateRangePickerProvider {
             return '<em class="' . $this->options['icon'] . '"></em>';
         }
     }
-
+    
+    // prints icon
     private function buildJsCalIcon(): string{
         $icon = stringy($this->options['icon']);
         if ($icon->startswith('<')){
@@ -154,7 +163,7 @@ final class DateRangePickerProvider {
             return '$("<em/>").addClass("' . $this->options['icon'] .'")';
         }
     }
-
+    // prints tags
     public function printTags() : string {
         $sStr = '<div id="' . $this->calendarElement . '" class="' . $this->options['formdivclass'] . '">' . PHP_EOL .
                 '<label class="' . $this->options['formlabelclass'] .
@@ -175,7 +184,14 @@ final class DateRangePickerProvider {
         return $sStr;
     }
 
-    public function insertJsTags($caldiv = 'caldiv', $label = 'label', $inner = 'inner', $span = 'span', $caret = 'caret') {
+    // prints tags
+    public function insertJsTags(
+            string $caldiv = 'caldiv', 
+            string  $label = 'label', 
+            string $inner = 'inner', 
+            string  $span = 'span', 
+            string $caret = 'caret'
+    ): string {
         $sStr = "var " . $label . " = $('<label/>').addClass('" . $this->options['formlabelclass'] . "').attr('for', '" . $this->calendarElement . "').html('" . addslashes($this->options['formlabel']) . "');\n";
         $sStr .= "var " . $inner . " = $('<div/>').attr('id', '" . $this->calendarElement . "-caldiv').addClass('" . $this->options['caldivclass'] . "');\n";
         $sStr .= "var " . $span ." = $('<span/>').attr('id', '" . $this->calendarElement . "-span').append('" . $this->options['caldivclass'] . "').html('" .  $this->start->format($this->carbonformat) . ($this->options['singleDatePicker'] ? '' : $this->options['dateseparator'] . $this->end->format($this->carbonformat)). "');\n";
@@ -191,6 +207,7 @@ final class DateRangePickerProvider {
         return $sStr;
     }
 
+    // prints js tags
     public function printInitJs() : string {
         $sStr = "$('#" . $this->calendarElement . "').sebDateRangePicker({";
         $sStr .= "opens: '" . $this->options['opens'] . "', ";
@@ -298,6 +315,7 @@ final class DateRangePickerProvider {
         return $sStr;
     }
 
+    // prints additional js
     private function printAdditionalJs(): string {
         $sStr = '';
         if (strlen($this->options['show.daterangepicker']) > 0) {
@@ -321,32 +339,32 @@ final class DateRangePickerProvider {
         return $sStr;
     }
 
-    public function setSingleCalendar($luxondate) {
+    public function setSingleCalendar(string $luxondate): string {
         return "$('#" . $this->calendarElement . "').data('sebdaterangepicker').setSingleCalendar(" . $luxondate . ");";
     }
 
-    public function setDoubleCalendar($luxonstartdate, $luxonenddate) {
+    public function setDoubleCalendar(string $luxonstartdate, string $luxonenddate): string {
         return "$('#" . $this->calendarElement . "').data('sebdaterangepicker').setDoubleCalendar(" . $luxonstartdate . "," . $luxonenddate . ");";
     }
 
-    public function setStartDate($luxondate) {
+    public function setStartDate(string $luxondate): string {
         return "$('#" . $this->calendarElement . "').data('sebdaterangepicker').setStartDate(" . $luxondate . ");";
     }
 
-    public function setEndDate($luxondate) {
+    public function setEndDate(string $luxondate): string {
         return "$('#" . $this->calendarElement . "').data('sebdaterangepicker').setEndDate(" . $luxondate . ");";
     }
 
-    public function setCalLabelSingle($luxondate) {
+    public function setCalLabelSingle(string $luxondate): string {
         return "$('#" . $this->calendarElement . " span').html(" . $luxondate . ".toFormat('" . $this->options["formatdisplay"] . "'));";
     }
 
-    public function setCalLabelDouble($luxonstartdate, $luxonenddate) {
+    public function setCalLabelDouble(string $luxonstartdate, string $luxonenddate): string {
         return "$('#" . $this->calendarElement . " span').html(" . $luxonstartdate . ".toFormat('" . $this->options["formatdisplay"] .
                 "') + '" . $this->options['dateseparator'] . "' + " . $luxonstartdate . ".toFormat('" . $this->options["formatdisplay"] . "'));";
     }
 
-    public function getStartDate() {
+    public function getStartDate(): string {
         if ($this->options['usehiddeninputs']) {
             return "$('#" . $this->inputDateId . "').val()";
         } else {
@@ -354,7 +372,7 @@ final class DateRangePickerProvider {
         }
     }
 
-    public function getEndDate() {
+    public function getEndDate(): string {
         if ($this->options['usehiddeninputs']) {
             return "$('#" . $this->inputDateEndId . "').val()";
         } else {
@@ -362,14 +380,14 @@ final class DateRangePickerProvider {
         }
     }
 
-    private function translateOrPrint($key) {
+    private function translateOrPrint(string $key): string {
         if (preg_match('/^\#(.+)\#$/', $key, $matches)) {
             return addslashes(__($matches[1]));
         }
         return $key;
     }
 
-    private function outputarray($arr) {
+    private function outputarray(array $arr): string {
         $str = '';
         foreach ($arr as $val) {
             $elt = '"' . $this->translateOrPrint($val) . '"';
@@ -378,7 +396,7 @@ final class DateRangePickerProvider {
         return "[" . $str . "]";
     }
 
-    private function checkOptions($aOptions) {
+    private function checkOptions(array $aOptions): boolean {
         if (is_array($aOptions)) {
             $aCheckOptions = array(
                 'usehiddeninputs' => 'is_bool',

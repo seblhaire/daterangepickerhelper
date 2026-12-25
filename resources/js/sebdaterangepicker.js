@@ -2,17 +2,16 @@ import $ from 'jquery';
 import { DateTime } from "luxon";
 import './daterangepicker.js';
 var SebDateRangePicker = {
-    maindiv: null,
-    caldiv: null,
-    calobj: null,
-    calspan: null,
-    options: null,
-    content: null,
-    startdate: null,
-    enddate: null,
-    luxonformat: null,
-    customcallback: null,
-    currentdate: null,
+    maindiv: null, // main div
+    caldiv: null, // where calendar is
+    calobj: null, // daterangepicker object
+    calspan: null, // span
+    options: null, // options
+    startdate: null, // start date object
+    enddate: null, // end date object
+    luxonformat: null, //format
+    customcallback: null, // callback to use when date select
+    currentdate: null, // current date string
     initialstart: null,
     initialend: null,
     init: function (div, options, start, end, luxonformat, customcallback) {
@@ -38,10 +37,6 @@ var SebDateRangePicker = {
             this.caldiv.daterangepicker(this.options, this.callback);
         }
         this.calobj = this.caldiv.data('daterangepicker');
-    },
-    callback: function (start, end, label) {
-        var self = this.element.parent('div').data('sebdaterangepicker');
-        self.setResult(start, end);
     },
     setResult: function (start, end) {
         if (this.startdate != null)

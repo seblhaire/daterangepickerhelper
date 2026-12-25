@@ -2,27 +2,38 @@
 
 namespace Seblhaire\DateRangePickerHelper\Contracts;
 
+use Seblhaire\DateRangePickerHelper\Classes\DateRangePickerProvider;
+use Carbon\Carbon;
+
+
 interface DateRangePickerHelperServiceContract {
 
-    public function init($calendarElement, $start, $end, $min, $max, $options = []);
+    public function init(
+            string $calendarElement, 
+            Carbon $start, 
+            Carbon $end, 
+            ?Carbon $min, 
+            ?Carbon $max, 
+            array $options = []
+    ): DateRangePickerProvider;
 
-    public function getCalendar($calendarElement = '');
+    public function getCalendar(string $calendarElement = ''): DateRangePickerHelperServiceContract;
 
-    public function setSingleCalendar($luxondate, $calendarElement = '');
+    public function setSingleCalendar(string $luxondate, string $calendarElement = ''): string;
 
-    public function setDoubleCalendar($luxonstartdate, $luxonenddate, $calendarElement = '');
+    public function setDoubleCalendar(string $luxonstartdate, string $luxonenddate, string $calendarElement = ''): string;
 
-    public function setStartDate($luxondate, $calendarElement = '');
+    public function setStartDate(string $luxondate, string $calendarElement = ''): string;
 
-    public function setEndDate($luxondate, $calendarElement = '');
+    public function setEndDate(string $luxondate, string $calendarElement = ''): string;
 
-    public function setCalLabelSingle($luxondate, $calendarElement = '');
+    public function setCalLabelSingle(string $luxondate, string $calendarElement = ''): string;
 
-    public function setCalLabelDouble($luxonstartdate, $luxonenddate, $calendarElement = '');
+    public function setCalLabelDouble(string $luxonstartdate, string $luxonenddate, string $calendarElement = ''): string;
 
-    public function getStartDate($calendarElement = '');
+    public function getStartDate(string $calendarElement = ''): string;
 
-    public function getEndDate($calendarElement = '');
+    public function getEndDate(string $calendarElement = ''): string;
 
-    public function output($calendarElement = '');
+    public function output(string $calendarElement = ''): string;
 }
