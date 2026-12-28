@@ -38,6 +38,10 @@ var SebDateRangePicker = {
         }
         this.calobj = this.caldiv.data('daterangepicker');
     },
+    callback: function (start, end, label) {
+        var self = this.element.parent('div').data('sebdaterangepicker');
+        self.setResult(start, end);
+    },
     setResult: function (start, end) {
         if (this.startdate != null)
             this.startdate.val(start.toFormat(this.luxonformat));
